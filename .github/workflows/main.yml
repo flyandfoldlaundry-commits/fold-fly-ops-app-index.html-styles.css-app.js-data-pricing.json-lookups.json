@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fold & Fly Laundry Co. Ops App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Fold & Fly Laundry Co. Ops App</h1>
+      <p>Manual Quote + Dispatch (No-Formula System)</p>
+    </div>
+    <div class="header-actions">
+      <button id="exportBtn" class="btn secondary">Export Backup</button>
+      <label class="btn secondary file-label">
+        Import Backup
+        <input id="importInput" type="file" accept=".json" hidden />
+      </label>
+      <button id="resetDataBtn" class="btn danger">Reset App Data</button>
+    </div>
+  </header>
+
+  <main class="app-layout">
+    <!-- LEFT: FORM -->
+    <section class="panel form-panel">
+      <div class="panel-header">
+        <h2 id="formTitle">New Quote / Job</h2>
+        <button id="clearFormBtn" class="btn ghost" type="button">Clear Form</button>
+      </div>
+
+      <form id="jobForm" novalidate>
+        <input type="hidden" id="recordId" />
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="dateReceived">Date Received</label>
+            <input type="date" id="dateReceived" />
+          </div>
+
+          <div class="field">
+            <label for="quoteId">Quote ID</label>
+            <input type="text" id="quoteId" placeholder="FF-001" />
+          </div>
+
+          <div class="field">
+            <label for="requestSource">Request Source</label>
+            <select id="requestSource"></select>
+          </div>
+
+          <div class="field">
+            <label for="serviceType">Service Type</label>
+            <select id="serviceType"></select>
+          </div>
+
+          <div class="field">
+            <label for="customerName">Customer Name</label>
+            <input type="text" id="customerName" placeholder="Customer or Host Name" />
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" placeholder="602-555-0101" />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="name@example.com" />
+          </div>
+
+          <div class="field field-span-2">
+            <label for="serviceAddress">Service Address</label>
+            <input type="text" id="serviceAddress" placeholder="123 Main St" />
+          </div>
+
+          <div class="field">
+            <label for="city">City</label>
+            <input type="text" id="city" placeholder="Phoenix" />
+          </div>
+
+          <div class="field">
+            <label for="state">State</label>
+            <input type="text" id="state" placeholder="AZ" />
+          </div>
+
+          <div class="field">
+            <label for="zip">ZIP</label>
+            <input type="text" id="zip" placeholder="85001" />
+          </div>
+
+          <div class="field">
+            <label for="orderType">Order Type</label>
+            <select id="orderType"></select>
+          </div>
+
+          <div class="field">
+            <label for="rushType">Rush Type</label>
+            <select id="rushType"></select>
+          </div>
+
+          <div class="field">
+            <label for="preferredPickupDate">Preferred Pickup Date</label>
+            <input type="date" id="preferredPickupDate" />
+          </div>
+
+          <div class="field">
+            <label for="preferredPickupTime">Preferred Pickup Time</label>
+            <input type="time" id="preferredPickupTime" />
+          </div>
+
+          <div class="field">
+            <label for="milesEst">Miles (Est.)</label>
+            <input type="number" id="milesEst" min="0" step="0.1" placeholder="12" />
+          </div>
+
+          <div class="field">
+            <label for="basketQty">Basket Qty</label>
+            <input type="number" id="basketQty" min="0" step="1" placeholder="2" />
+          </div>
+
+          <div class="field">
+            <label for="babyGearItem">Baby Gear Item</label>
+            <select id="babyGearItem"></select>
+          </div>
+
+          <div class="field">
+            <label for="babyGearQty">Baby Gear Qty</label>
+            <input type="number" id="babyGearQty" min="0" step="1" placeholder="1" />
+          </div>
+
+          <div class="field">
+            <label for="hazardConfirmed">Hazard Confirmed</label>
+            <select id="hazardConfirmed"></select>
+          </div>
+
+          <div class="field">
+            <label for="hazardType">Hazard Type</label>
+            <select id="hazardType"></select>
+          </div>
+
+          <div class="field field-span-2">
+            <label for="notesIntake">Intake Notes</label>
+            <textarea id="notesIntake" rows="2" placeholder="Customer notes / intake notes"></textarea>
+          </div>
+        </div>
+
+        <div class="section-divider">
+          <h3>Manual Pricing</h3>
+          <div class="mini-actions">
+            <button id="calcTotalsBtn" class="btn secondary" type="button">Recalculate Totals</button>
+            <button id="quoteSuggestBtn" class="btn secondary" type="button">Suggest Price (Optional)</button>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="baseServiceTotal">Base Service Total</label>
+            <input type="number" id="baseServiceTotal" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label for="mileageFee">Mileage Fee</label>
+            <input type="number" id="mileageFee" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label for="rushFee">Rush Fee</label>
+            <input type="number" id="rushFee" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label for="hazardFee">Hazard Fee</label>
+            <input type="number" id="hazardFee" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label for="babyGearTotal">Baby Gear Total</label>
+            <input type="number" id="babyGearTotal" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label for="subtotal">Subtotal</label>
+            <input type="number" id="subtotal" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label for="commercialMinAdj">Commercial Min Adj</label>
+            <input type="number" id="commercialMinAdj" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label for="totalQuote">Total Quote</label>
+            <input type="number" id="totalQuote" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label for="customQuoteFlag">Custom Quote Flag</label>
+            <select id="customQuoteFlag"></select>
+          </div>
+          <div class="field">
+            <label for="quoteReady">Quote Ready</label>
+            <select id="quoteReady"></select>
+          </div>
+        </div>
+
+        <div class="section-divider">
+          <h3>Tracking / Dispatch</h3>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="manualStatus">Status</label>
+            <select id="manualStatus"></select>
+          </div>
+          <div class="field">
+            <label for="paymentStatus">Payment Status</label>
+            <select id="paymentStatus"></select>
+          </div>
+          <div class="field">
+            <label for="paymentMethod">Payment Method</label>
+            <select id="paymentMethod"></select>
+          </div>
+          <div class="field">
+            <label for="amountPaid">Amount Paid</label>
+            <input type="number" id="amountPaid" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label for="balanceDue">Balance Due</label>
+            <input type="number" id="balanceDue" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label for="driver">Driver</label>
+            <select id="driver"></select>
+          </div>
+          <div class="field">
+            <label for="routeZone">Route Zone</label>
+            <select id="routeZone"></select>
+          </div>
+          <div class="field">
+            <label for="scheduledPickupDate">Scheduled Pickup Date</label>
+            <input type="date" id="scheduledPickupDate" />
+          </div>
+          <div class="field">
+            <label for="scheduledPickupTime">Scheduled Pickup Time</label>
+            <input type="time" id="scheduledPickupTime" />
+          </div>
+          <div class="field">
+            <label for="scheduledDeliveryDate">Scheduled Delivery Date</label>
+            <input type="date" id="scheduledDeliveryDate" />
+          </div>
+          <div class="field">
+            <label for="scheduledDeliveryTime">Scheduled Delivery Time</label>
+            <input type="time" id="scheduledDeliveryTime" />
+          </div>
+          <div class="field">
+            <label for="priority">Priority</label>
+            <select id="priority"></select>
+          </div>
+
+          <div class="field field-span-2">
+            <label for="dispatchNotes">Dispatch Notes</label>
+            <textarea id="dispatchNotes" rows="2" placeholder="Dispatch instructions, gate codes, etc."></textarea>
+          </div>
+          <div class="field field-span-2">
+            <label for="internalNotes">Internal Notes</label>
+            <textarea id="internalNotes" rows="2" placeholder="Internal notes"></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button id="saveBtn" class="btn primary" type="submit">Save Quote / Job</button>
+          <button id="duplicateBtn" class="btn secondary" type="button" disabled>Duplicate Record</button>
+          <button id="deleteBtn" class="btn danger" type="button" disabled>Delete Record</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- RIGHT: FILTERS + TABLE -->
+    <section class="panel list-panel">
+      <div class="panel-header">
+        <h2>Quote Log / Dispatch Board</h2>
+        <div class="pill" id="recordCountPill">0 records</div>
+      </div>
+
+      <div class="filters-grid">
+        <div class="field">
+          <label for="filterSearch">Search</label>
+          <input id="filterSearch" type="text" placeholder="Name, phone, quote ID, address..." />
+        </div>
+        <div class="field">
+          <label for="filterStatus">Status</label>
+          <select id="filterStatus"></select>
+        </div>
+        <div class="field">
+          <label for="filterServiceType">Service Type</label>
+          <select id="filterServiceType"></select>
+        </div>
+        <div class="field">
+          <label for="filterRushType">Rush</label>
+          <select id="filterRushType"></select>
+        </div>
+        <div class="field">
+          <label for="filterDriver">Driver</label>
+          <select id="filterDriver"></select>
+        </div>
+        <div class="field checkbox-field">
+          <label>
+            <input id="filterActiveOnly" type="checkbox" checked />
+            Active only (hide completed/canceled/declined)
+          </label>
+        </div>
+        <div class="field checkbox-field">
+          <label>
+            <input id="filterUnpaidOnly" type="checkbox" />
+            Unpaid / Deposit Requested only
+          </label>
+        </div>
+        <div class="field checkbox-field">
+          <label>
+            <input id="filterRushOnly" type="checkbox" />
+            Rush only (Same-Day/Next-Day)
+          </label>
+        </div>
+      </div>
+
+      <div class="quick-filter-row">
+        <button class="btn ghost quick-filter" data-quick="all">All</button>
+        <button class="btn ghost quick-filter" data-quick="new">New</button>
+        <button class="btn ghost quick-filter" data-quick="quoted">Quoted</button>
+        <button class="btn ghost quick-filter" data-quick="scheduled">Scheduled</button>
+        <button class="btn ghost quick-filter" data-quick="dispatched">Dispatched</button>
+        <button class="btn ghost quick-filter" data-quick="rush">Rush</button>
+        <button class="btn ghost quick-filter" data-quick="unpaid">Unpaid</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="recordsTable">
+          <thead>
+            <tr>
+              <th>Quote ID</th>
+              <th>Date</th>
+              <th>Service</th>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>City</th>
+              <th>Rush</th>
+              <th>Status</th>
+              <th>Payment</th>
+              <th>Driver</th>
+              <th>Route</th>
+              <th>Total</th>
+              <th>Priority</th>
+              <th>Quote Ready</th>
+              <th>Custom</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <template id="emptyRowTemplate">
+    <tr>
+      <td colspan="16" class="empty-state">
+        No records yet. Add your first quote/job on the left.
+      </td>
+    </tr>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
+:root {
+  --bg: #f5f7fb;
+  --panel: #ffffff;
+  --border: #e5e7eb;
+  --text: #111827;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --warning: #d97706;
+  --shadow: 0 6px 18px rgba(17, 24, 39, 0.08);
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.app-header {
+  background: #111827;
+  color: #fff;
+  padding: 16px;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.app-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+}
+
+.app-header p {
+  margin: 0;
+  color: #d1d5db;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.file-label {
+  cursor: pointer;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 1.35fr;
+  gap: 16px;
+  padding: 16px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.form-panel form {
+  padding: 12px 16px 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-span-2 {
+  grid-column: span 2;
+}
+
+.field label {
+  font-size: 0.85rem;
+  color: #374151;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  background: #fff;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: 2px solid rgba(37, 99, 235, 0.22);
+  border-color: var(--primary);
+}
+
+.checkbox-field {
+  justify-content: end;
+}
+
+.checkbox-field label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  font-weight: 500;
+}
+
+.section-divider {
+  margin: 14px 0 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-divider h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.mini-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn.secondary {
+  background: #e5e7eb;
+  color: #111827;
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: #111827;
+}
+
+.btn.danger {
+  background: var(--danger);
+  color: white;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.list-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.pill {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  font-weight: 700;
+}
+
+.filters-grid {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.quick-filter-row {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.quick-filter.active {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: #eff6ff;
+}
+
+.table-wrap {
+  overflow: auto;
+  max-height: 70vh;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1300px;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  background: #f9fafb;
+  z-index: 1;
+  font-size: 0.8rem;
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+tbody td {
+  font-size: 0.85rem;
+  padding: 8px;
+  border-bottom: 1px solid #f0f2f5;
+  vertical-align: top;
+}
+
+tbody tr:hover {
+  background: #fafcff;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: 20px;
+}
+
+.row-badge {
+  display: inline-block;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.badge-status-new,
+.badge-status-quoted,
+.badge-status-awaiting-approval {
+  background: #fffbeb;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+.badge-status-approved,
+.badge-status-scheduled,
+.badge-status-dispatched {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+.badge-status-picked-up,
+.badge-status-in-process,
+.badge-status-quality-check,
+.badge-status-out-for-delivery {
+  background: #fff7ed;
+  color: #c2410c;
+  border-color: #fed7aa;
+}
+
+.badge-status-completed {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
+}
+
+.badge-status-canceled,
+.badge-status-declined {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.badge-status-on-hold {
+  background: #f3f4f6;
+  color: #374151;
+  border-color: #d1d5db;
+}
+
+.badge-payment-unpaid,
+.badge-payment-deposit-requested {
+  background: #fffbeb;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+.badge-payment-paid {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
+}
+
+.badge-priority-urgent {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.badge-priority-high {
+  background: #fff7ed;
+  color: #c2410c;
+  border-color: #fed7aa;
+}
+
+.badge-priority-normal {
+  background: #f3f4f6;
+  color: #374151;
+  border-color: #d1d5db;
+}
+
+.rush-highlight {
+  font-weight: 700;
+  color: #b45309;
+}
+
+.custom-flag-yes {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.ready-yes {
+  color: #047857;
+  font-weight: 700;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.actions-cell button {
+  padding: 6px 8px;
+  font-size: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: white;
+  cursor: pointer;
+}
+
+.actions-cell button:hover {
+  background: #f3f4f6;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+@media (max-width: 1200px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .table-wrap {
+    max-height: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .form-grid,
+  .filters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field-span-2 {
+    grid-column: span 1;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+
+  .header-actions .btn,
+  .header-actions .file-label {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}
+{
+  "businessName": "Fold & Fly Laundry Co.",
+  "currency": "USD",
+  "version": "1.0.0",
+  "commercialMinimum": 250,
+  "residential": {
+    "basketPricing": {
+      "1": 35,
+      "2": 65,
+      "3": 95,
+      "4": 125,
+      "5plusEach": 30
+    }
+  },
+  "airbnb": {
+    "basketPricing": {
+      "1": 37,
+      "2": 69,
+      "3": 101,
+      "4": 133,
+      "5plusEach": 32
+    },
+    "rushFees": {
+      "Next-Day": [
+        { "min": 0, "max": 10, "fee": 12 },
+        { "min": 10.1, "max": 20, "fee": 17 },
+        { "min": 20.1, "max": 30, "fee": 22 }
+      ],
+      "Same-Day": [
+        { "min": 0, "max": 10, "fee": 22 },
+        { "min": 10.1, "max": 20, "fee": 27 },
+        { "min": 20.1, "max": 30, "fee": 32 }
+      ]
+    }
+  },
+  "generalRushFees": {
+    "Standard": 0,
+    "Next-Day": 15,
+    "Same-Day": 25
+  },
+  "mileageFees": [
+    { "min": 0, "max": 10, "fee": 0 },
+    { "min": 10.1, "max": 20, "fee": 10 },
+    { "min": 20.1, "max": 30, "fee": 20 },
+    { "min": 30.1, "max": 40, "fee": 35 }
+  ],
+  "hazardFees": {
+    "None": 0,
+    "Pet Waste": 150,
+    "Human Waste": 200,
+    "Vomit": 175,
+    "Blood": 250,
+    "Mold/Mildew": 200,
+    "Smoke/Odor": 150,
+    "Pest Exposure": 200,
+    "Unknown Biohazard": 350,
+    "Sharp/Needle Risk": 350
+  },
+  "babyGearPrices": {
+    "N/A": 0,
+    "Infant Car Seat": 44,
+    "Convertible Car Seat": 55,
+    "Booster Seat": 33,
+    "Single Stroller": 50,
+    "Double Stroller": 66,
+    "Triple Stroller": 88,
+    "Pack 'n Play / Play Yard": 61,
+    "High Chair": 39,
+    "Baby Swing / Bouncer": 44,
+    "Diaper Bag (Standard)": 22,
+    "Diaper Bag (Large/Deluxe)": 28
+  },
+  "notes": {
+    "babyGearCleaning": "All baby item cleaning products used are non-toxic and chemical-free.",
+    "hazardFeeMinimum": "Hazard fees start at $150+ and may require manual review."
+  }
+}
+{
+  "serviceTypes": ["Residential", "Airbnb", "Commercial", "Specialty/Hazard"],
+  "requestSources": [
+    "Google Form - Residential",
+    "Google Form - Airbnb",
+    "Google Form - Commercial",
+    "Google Form - Specialty/Hazard",
+    "Phone",
+    "Text",
+    "Manual"
+  ],
+  "orderTypes": [
+    "Quote Only",
+    "Pickup & Delivery",
+    "Drop-Off Only",
+    "Pickup Only",
+    "Laundry Service",
+    "Baby Gear Cleaning",
+    "Hazard Review"
+  ],
+  "rushTypes": ["Standard", "Next-Day", "Same-Day", "Custom"],
+  "statuses": [
+    "New",
+    "Quoted",
+    "Awaiting Approval",
+    "Approved",
+    "Scheduled",
+    "Dispatched",
+    "Picked Up",
+    "In Process",
+    "Quality Check",
+    "Out for Delivery",
+    "Completed",
+    "On Hold",
+    "Canceled",
+    "Declined"
+  ],
+  "paymentStatuses": [
+    "Unpaid",
+    "Deposit Requested",
+    "Deposit Paid",
+    "Partially Paid",
+    "Paid",
+    "Refunded"
+  ],
+  "paymentMethods": ["", "Cash", "Zelle", "Cash App", "Venmo", "Card", "Invoice"],
+  "drivers": ["Unassigned", "Darius", "Driver 2", "Driver 3", "Courier Partner"],
+  "routeZones": [
+    "Phoenix Central",
+    "Phoenix North",
+    "Phoenix South",
+    "Phoenix East",
+    "Phoenix West",
+    "Surrounding Area",
+    "Long Distance"
+  ],
+  "hazardTypes": [
+    "None",
+    "Pet Waste",
+    "Human Waste",
+    "Vomit",
+    "Blood",
+    "Mold/Mildew",
+    "Smoke/Odor",
+    "Pest Exposure",
+    "Unknown Biohazard",
+    "Sharp/Needle Risk"
+  ],
+  "yesNo": ["No", "Yes"],
+  "priorities": ["Normal", "High", "Urgent"],
+  "babyGearItems": [
+    "N/A",
+    "Infant Car Seat",
+    "Convertible Car Seat",
+    "Booster Seat",
+    "Single Stroller",
+    "Double Stroller",
+    "Triple Stroller",
+    "Pack 'n Play / Play Yard",
+    "High Chair",
+    "Baby Swing / Bouncer",
+    "Diaper Bag (Standard)",
+    "Diaper Bag (Large/Deluxe)"
+  ]
+}
+/* Fold & Fly Laundry Co. Ops App (No-Formula Starter)
+ * - LocalStorage-based quote/job manager
+ * - Manual pricing + optional price suggestion button
+ * - Filters + dispatch-ready list
+ */
+
+(() => {
+  "use strict";
+
+  const STORAGE_KEY = "foldFlyOpsApp.records.v1";
+  const SETTINGS_KEY = "foldFlyOpsApp.settings.v1";
+
+  let pricingConfig = null;
+  let lookupsConfig = null;
+  let records = [];
+  let activeQuickFilter = "all";
+
+  const els = {};
+  const formFieldIds = [
+    "recordId",
+    "dateReceived",
+    "quoteId",
+    "requestSource",
+    "serviceType",
+    "customerName",
+    "phone",
+    "email",
+    "serviceAddress",
+    "city",
+    "state",
+    "zip",
+    "orderType",
+    "rushType",
+    "preferredPickupDate",
+    "preferredPickupTime",
+    "milesEst",
+    "basketQty",
+    "babyGearItem",
+    "babyGearQty",
+    "hazardConfirmed",
+    "hazardType",
+    "notesIntake",
+    "baseServiceTotal",
+    "mileageFee",
+    "rushFee",
+    "hazardFee",
+    "babyGearTotal",
+    "subtotal",
+    "commercialMinAdj",
+    "totalQuote",
+    "customQuoteFlag",
+    "quoteReady",
+    "manualStatus",
+    "paymentStatus",
+    "paymentMethod",
+    "amountPaid",
+    "balanceDue",
+    "driver",
+    "routeZone",
+    "scheduledPickupDate",
+    "scheduledPickupTime",
+    "scheduledDeliveryDate",
+    "scheduledDeliveryTime",
+    "priority",
+    "dispatchNotes",
+    "internalNotes"
+  ];
+
+  document.addEventListener("DOMContentLoaded", init);
+
+  async function init() {
+    cacheEls();
+    wireEvents();
+
+    try {
+      await loadConfigs();
+      populateDropdowns();
+      loadRecordsFromStorage();
+      seedDefaultsForNewForm();
+      renderRecordsTable();
+      refreshFormButtons();
+    } catch (err) {
+      console.error(err);
+      alert("App failed to load configuration files. Check file names and JSON formatting.");
+    }
+  }
+
+  function cacheEls() {
+    // Main buttons
+    els.jobForm = document.getElementById("jobForm");
+    els.formTitle = document.getElementById("formTitle");
+    els.saveBtn = document.getElementById("saveBtn");
+    els.clearFormBtn = document.getElementById("clearFormBtn");
+    els.duplicateBtn = document.getElementById("duplicateBtn");
+    els.deleteBtn = document.getElementById("deleteBtn");
+    els.calcTotalsBtn = document.getElementById("calcTotalsBtn");
+    els.quoteSuggestBtn = document.getElementById("quoteSuggestBtn");
+    els.exportBtn = document.getElementById("exportBtn");
+    els.importInput = document.getElementById("importInput");
+    els.resetDataBtn = document.getElementById("resetDataBtn");
+
+    // Filters
+    els.filterSearch = document.getElementById("filterSearch");
+    els.filterStatus = document.getElementById("filterStatus");
+    els.filterServiceType = document.getElementById("filterServiceType");
+    els.filterRushType = document.getElementById("filterRushType");
+    els.filterDriver = document.getElementById("filterDriver");
+    els.filterActiveOnly = document.getElementById("filterActiveOnly");
+    els.filterUnpaidOnly = document.getElementById("filterUnpaidOnly");
+    els.filterRushOnly = document.getElementById("filterRushOnly");
+    els.recordCountPill = document.getElementById("recordCountPill");
+    els.recordsTbody = document.getElementById("recordsTbody");
+    els.emptyRowTemplate = document.getElementById("emptyRowTemplate");
+    els.quickFilters = Array.from(document.querySelectorAll(".quick-filter"));
+
+    // Form fields
+    formFieldIds.forEach((id) => {
+      els[id] = document.getElementById(id);
+    });
+  }
+
+  function wireEvents() {
+    els.jobForm.addEventListener("submit", handleFormSubmit);
+    els.clearFormBtn.addEventListener("click", () => {
+      clearForm();
+      seedDefaultsForNewForm();
+      refreshFormButtons();
+    });
+    els.duplicateBtn.addEventListener("click", handleDuplicateRecord);
+    els.deleteBtn.addEventListener("click", handleDeleteRecord);
+    els.calcTotalsBtn.addEventListener("click", () => {
+      recomputeTotalsFromFields();
+    });
+    els.quoteSuggestBtn.addEventListener("click", handleSuggestPricingClick);
+
+    els.exportBtn.addEventListener("click", exportBackupJson);
+    els.importInput.addEventListener("change", handleImportFile);
+    els.resetDataBtn.addEventListener("click", handleResetData);
+
+    [
+      "baseServiceTotal",
+      "mileageFee",
+      "rushFee",
+      "hazardFee",
+      "babyGearTotal",
+      "subtotal",
+      "commercialMinAdj",
+      "totalQuote",
+      "amountPaid"
+    ].forEach((id) => {
+      els[id].addEventListener("input", () => {
+        if (["baseServiceTotal", "mileageFee", "rushFee", "hazardFee", "babyGearTotal", "commercialMinAdj"].includes(id)) {
+          recomputeTotalsFromFields();
+        }
+        if (["totalQuote", "amountPaid"].includes(id)) {
+          recomputeBalanceDueFromFields();
+        }
+      });
+    });
+
+    // Helpful auto updates
+    els.serviceType.addEventListener("change", autoSetDefaultsByServiceType);
+    els.rushType.addEventListener("change", autoFlagRushIfNeeded);
+    els.paymentStatus.addEventListener("change", autoSetQuoteReadyForPaymentContext);
+
+    // Filters
+    [
+      "filterSearch",
+      "filterStatus",
+      "filterServiceType",
+      "filterRushType",
+      "filterDriver",
+      "filterActiveOnly",
+      "filterUnpaidOnly",
+      "filterRushOnly"
+    ].forEach((id) => {
+      els[id].addEventListener("input", renderRecordsTable);
+      els[id].addEventListener("change", renderRecordsTable);
+    });
+
+    els.quickFilters.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeQuickFilter = btn.dataset.quick || "all";
+        els.quickFilters.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        applyQuickFilterState(activeQuickFilter);
+        renderRecordsTable();
+      });
+    });
+    const allQuick = els.quickFilters.find((b) => b.dataset.quick === "all");
+    if (allQuick) allQuick.classList.add("active");
+  }
+
+  async function loadConfigs() {
+    const [pricingRes, lookupsRes] = await Promise.all([
+      fetch("data/pricing.json"),
+      fetch("data/lookups.json")
+    ]);
+
+    if (!pricingRes.ok) {
+      throw new Error("Failed to load data/pricing.json");
+    }
+    if (!lookupsRes.ok) {
+      throw new Error("Failed to load data/lookups.json");
+    }
+
+    pricingConfig = await pricingRes.json();
+    lookupsConfig = await lookupsRes.json();
+  }
+
+  function populateDropdowns() {
+    // Form dropdowns
+    fillSelect(els.requestSource, lookupsConfig.requestSources, true);
+    fillSelect(els.serviceType, lookupsConfig.serviceTypes, true);
+    fillSelect(els.orderType, lookupsConfig.orderTypes, true);
+    fillSelect(els.rushType, lookupsConfig.rushTypes, true);
+    fillSelect(els.babyGearItem, lookupsConfig.babyGearItems || ["N/A"], true);
+    fillSelect(els.hazardConfirmed, lookupsConfig.yesNo, true);
+    fillSelect(els.hazardType, lookupsConfig.hazardTypes, true);
+
+    fillSelect(els.customQuoteFlag, lookupsConfig.yesNo, true);
+    fillSelect(els.quoteReady, lookupsConfig.yesNo, true);
+
+    fillSelect(els.manualStatus, lookupsConfig.statuses, true);
+    fillSelect(els.paymentStatus, lookupsConfig.paymentStatuses, true);
+    fillSelect(els.paymentMethod, lookupsConfig.paymentMethods, true);
+    fillSelect(els.driver, lookupsConfig.drivers, true);
+    fillSelect(els.routeZone, lookupsConfig.routeZones, true);
+    fillSelect(els.priority, lookupsConfig.priorities, true);
+
+    // Filter dropdowns
+    fillSelect(els.filterStatus, ["", ...(lookupsConfig.statuses || [])], false, "All");
+    fillSelect(els.filterServiceType, ["", ...(lookupsConfig.serviceTypes || [])], false, "All");
+    fillSelect(els.filterRushType, ["", ...(lookupsConfig.rushTypes || [])], false, "All");
+    fillSelect(els.filterDriver, ["", ...(lookupsConfig.drivers || [])], false, "All");
+  }
+
+  function fillSelect(selectEl, items, includeBlank = false, blankLabel = "Select...") {
+    if (!selectEl) return;
+    const seen = new Set();
+    const normalized = [];
+
+    if (includeBlank) {
+      normalized.push({ value: "", label: blankLabel });
+    }
+
+    (items || []).forEach((item) => {
+      const value = String(item ?? "").trim();
+      if (value === "") return;
+      if (seen.has(value)) return;
+      seen.add(value);
+      normalized.push({ value, label: value });
+    });
+
+    selectEl.innerHTML = "";
+    normalized.forEach((opt) => {
+      const option = document.createElement("option");
+      option.value = opt.value;
+      option.textContent = opt.label;
+      selectEl.appendChild(option);
+    });
+  }
+
+  function loadRecordsFromStorage() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      records = [];
+      return;
+    }
+    try {
+      const parsed = JSON.parse(raw);
+      records = Array.isArray(parsed) ? parsed : [];
+    } catch (err) {
+      console.error("Bad local storage data", err);
+      records = [];
+    }
+  }
+
+  function saveRecordsToStorage() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  }
+
+  function seedDefaultsForNewForm() {
+    // Date default = today
+    if (!els.dateReceived.value) {
+      els.dateReceived.value = toDateInputValue(new Date());
+    }
+
+    // Basic defaults
+    setIfEmpty(els.requestSource, "Manual");
+    setIfEmpty(els.serviceType, "Residential");
+    setIfEmpty(els.orderType, "Quote Only");
+    setIfEmpty(els.rushType, "Standard");
+    setIfEmpty(els.babyGearItem, "N/A");
+    setIfEmpty(els.hazardConfirmed, "No");
+    setIfEmpty(els.hazardType, "None");
+    setIfEmpty(els.customQuoteFlag, "No");
+    setIfEmpty(els.quoteReady, "No");
+    setIfEmpty(els.manualStatus, "New");
+    setIfEmpty(els.paymentStatus, "Unpaid");
+    setIfEmpty(els.paymentMethod, "");
+    setIfEmpty(els.driver, "Unassigned");
+    setIfEmpty(els.routeZone, "Phoenix Central");
+    setIfEmpty(els.priority, "Normal");
+
+    autoSetDefaultsByServiceType();
+    autoGenerateQuoteIdIfBlank();
+    recomputeTotalsFromFields();
+  }
+
+  function setIfEmpty(el, value) {
+    if (!el) return;
+    if (!el.value) el.value = value;
+  }
+
+  function autoGenerateQuoteIdIfBlank() {
+    if (els.quoteId.value.trim()) return;
+    els.quoteId.value = nextQuoteId();
+  }
+
+  function nextQuoteId() {
+    // FF-YYYYMMDD-### sequence
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    const prefix = `FF-${y}${m}${d}-`;
+
+    const matchingNums = records
+      .map((r) => String(r.quoteId || ""))
+      .filter((id) => id.startsWith(prefix))
+      .map((id) => Number(id.slice(prefix.length)))
+      .filter((n) => Number.isFinite(n));
+
+    const nextNum = (matchingNums.length ? Math.max(...matchingNums) : 0) + 1;
+    return `${prefix}${String(nextNum).padStart(3, "0")}`;
+  }
+
+  function handleFormSubmit(event) {
+    event.preventDefault();
+
+    const data = collectFormData();
+    if (!validateRecord(data)) return;
+
+    if (!data.recordId) {
+      data.recordId = cryptoSafeId();
+    }
+
+    data.updatedAt = new Date().toISOString();
+
+    const existingIndex = records.findIndex((r) => r.recordId === data.recordId);
+    if (existingIndex >= 0) {
+      data.createdAt = records[existingIndex].createdAt || data.updatedAt;
+      records[existingIndex] = data;
+    } else {
+      data.createdAt = data.updatedAt;
+      records.unshift(data);
+    }
+
+    saveRecordsToStorage();
+    renderRecordsTable();
+
+    // Keep editing current record
+    els.recordId.value = data.recordId;
+    els.formTitle.textContent = `Edit Quote / Job (${data.quoteId || "Unsaved"})`;
+    refreshFormButtons();
+
+    alert("Saved successfully.");
+  }
+
+  function collectFormData() {
+    const obj = {};
+    formFieldIds.forEach((id) => {
+      obj[id] = normalizeFieldValue(id, els[id]?.value ?? "");
+    });
+    return obj;
+  }
+
+  function normalizeFieldValue(id, rawValue) {
+    const numericFields = new Set([
+      "milesEst",
+      "basketQty",
+      "babyGearQty",
+      "baseServiceTotal",
+      "mileageFee",
+      "rushFee",
+      "hazardFee",
+      "babyGearTotal",
+      "subtotal",
+      "commercialMinAdj",
+      "totalQuote",
+      "amountPaid",
+      "balanceDue"
+    ]);
+
+    if (numericFields.has(id)) {
+      if (rawValue === "" || rawValue === null || rawValue === undefined) return "";
+      const n = Number(rawValue);
+      return Number.isFinite(n) ? n : "";
+    }
+
+    return String(rawValue ?? "").trim();
+  }
+
+  function validateRecord(data) {
+    if (!data.quoteId) {
+      alert("Please enter or generate a Quote ID.");
+      return false;
+    }
+    if (!data.customerName) {
+      alert("Please enter Customer Name.");
+      return false;
+    }
+    if (!data.serviceType) {
+      alert("Please select Service Type.");
+      return false;
+    }
+    return true;
+  }
+
+  function refreshFormButtons() {
+    const hasId = Boolean(els.recordId.value);
+    els.duplicateBtn.disabled = !hasId;
+    els.deleteBtn.disabled = !hasId;
+  }
+
+  function clearForm() {
+    formFieldIds.forEach((id) => {
+      const el = els[id];
+      if (!el) return;
+      if (el.tagName === "SELECT") {
+        el.selectedIndex = 0;
+      } else {
+        el.value = "";
+      }
+    });
+    els.formTitle.textContent = "New Quote / Job";
+  }
+
+  function loadRecordIntoForm(recordId) {
+    const record = records.find((r) => r.recordId === recordId);
+    if (!record) return;
+
+    formFieldIds.forEach((id) => {
+      const el = els[id];
+      if (!el) return;
+      const val = record[id];
+      el.value = val === undefined || val === null ? "" : String(val);
+    });
+
+    els.formTitle.textContent = `Edit Quote / Job (${record.quoteId || "No Quote ID"})`;
+    refreshFormButtons();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function handleDuplicateRecord() {
+    const data = collectFormData();
+    if (!data.recordId) return;
+
+    data.recordId = "";
+    data.quoteId = nextQuoteId();
+    data.manualStatus = "New";
+    data.quoteReady = "No";
+    data.paymentStatus = data.paymentStatus || "Unpaid";
+
+    // Write duplicate data to form (not saved yet)
+    Object.keys(data).forEach((key) => {
+      if (els[key]) els[key].value = data[key] === "" ? "" : String(data[key]);
+    });
+    els.formTitle.textContent = "New Quote / Job (Duplicate Draft)";
+    refreshFormButtons();
+  }
+
+  function handleDeleteRecord() {
+    const id = els.recordId.value;
+    if (!id) return;
+
+    const rec = records.find((r) => r.recordId === id);
+    const label = rec?.quoteId ? `${rec.quoteId}` : "this record";
+    const ok = confirm(`Delete ${label}? This cannot be undone.`);
+    if (!ok) return;
+
+    records = records.filter((r) => r.recordId !== id);
+    saveRecordsToStorage();
+    clearForm();
+    seedDefaultsForNewForm();
+    refreshFormButtons();
+    renderRecordsTable();
+  }
+
+  function renderRecordsTable() {
+    const filtered = applyAllFilters(records);
+    els.recordCountPill.textContent = `${filtered.length} record${filtered.length === 1 ? "" : "s"}`;
+
+    els.recordsTbody.innerHTML = "";
+
+    if (filtered.length === 0) {
+      const node = els.emptyRowTemplate.content.cloneNode(true);
+      els.recordsTbody.appendChild(node);
+      return;
+    }
+
+    filtered.forEach((r) => {
+      const tr = document.createElement("tr");
+
+      tr.innerHTML = `
+        <td>${escapeHtml(r.quoteId || "")}</td>
+        <td>${escapeHtml(formatDateShort(r.dateReceived))}</td>
+        <td>${escapeHtml(r.serviceType || "")}</td>
+        <td>
+          <div><strong>${escapeHtml(r.customerName || "")}</strong></div>
+          <div class="muted">${escapeHtml(r.serviceAddress || "")}</div>
+        </td>
+        <td>${escapeHtml(r.phone || "")}</td>
+        <td>${escapeHtml(r.city || "")}</td>
+        <td>${formatRushCell(r.rushType || "")}</td>
+        <td>${formatBadge(r.manualStatus || "", "status")}</td>
+        <td>${formatBadge(r.paymentStatus || "", "payment")}</td>
+        <td>${escapeHtml(r.driver || "")}</td>
+        <td>${escapeHtml(r.routeZone || "")}</td>
+        <td>${escapeHtml(formatMoney(r.totalQuote))}</td>
+        <td>${formatPriorityBadge(r.priority || "")}</td>
+        <td><span class="${String(r.quoteReady) === "Yes" ? "ready-yes" : ""}">${escapeHtml(r.quoteReady || "")}</span></td>
+        <td><span class="${String(r.customQuoteFlag) === "Yes" ? "custom-flag-yes" : ""}">${escapeHtml(r.customQuoteFlag || "")}</span></td>
+        <td class="actions-cell"></td>
+      `;
+
+      const actionsTd = tr.querySelector(".actions-cell");
+
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.textContent = "Edit";
+      editBtn.addEventListener("click", () => loadRecordIntoForm(r.recordId));
+      actionsTd.appendChild(editBtn);
+
+      const statusBtn = document.createElement("button");
+      statusBtn.type = "button";
+      statusBtn.textContent = "Next Status";
+      statusBtn.addEventListener("click", () => advanceStatus(r.recordId));
+      actionsTd.appendChild(statusBtn);
+
+      const dupBtn = document.createElement("button");
+      dupBtn.type = "button";
+      dupBtn.textContent = "Duplicate";
+      dupBtn.addEventListener("click", () => duplicateFromTable(r.recordId));
+      actionsTd.appendChild(dupBtn);
+
+      els.recordsTbody.appendChild(tr);
+    });
+  }
+
+  function applyAllFilters(list) {
+    const search = (els.filterSearch.value || "").trim().toLowerCase();
+    const status = els.filterStatus.value || "";
+    const serviceType = els.filterServiceType.value || "";
+    const rushType = els.filterRushType.value || "";
+    const driver = els.filterDriver.value || "";
+    const activeOnly = els.filterActiveOnly.checked;
+    const unpaidOnly = els.filterUnpaidOnly.checked;
+    const rushOnly = els.filterRushOnly.checked;
+
+    const inactiveStatuses = new Set(["Completed", "Canceled", "Declined"]);
+    const unpaidStatuses = new Set(["Unpaid", "Deposit Requested"]);
+
+    return list.filter((r) => {
+      if (search) {
+        const hay = [
+          r.quoteId,
+          r.customerName,
+          r.phone,
+          r.email,
+          r.serviceAddress,
+          r.city,
+          r.manualStatus,
+          r.driver
+        ].join(" ").toLowerCase();
+        if (!hay.includes(search)) return false;
+      }
+
+      if (status && r.manualStatus !== status) return false;
+      if (serviceType && r.serviceType !== serviceType) return false;
+      if (rushType && r.rushType !== rushType) return false;
+      if (driver && r.driver !== driver) return false;
+
+      if (activeOnly && inactiveStatuses.has(r.manualStatus)) return false;
+      if (unpaidOnly && !unpaidStatuses.has(r.paymentStatus)) return false;
+      if (rushOnly && !["Same-Day", "Next-Day"].includes(r.rushType)) return false;
+
+      // Quick filter overlays
+      if (activeQuickFilter === "new" && r.manualStatus !== "New") return false;
+      if (activeQuickFilter === "quoted" && r.manualStatus !== "Quoted") return false;
+      if (activeQuickFilter === "scheduled" && r.manualStatus !== "Scheduled") return false;
+      if (activeQuickFilter === "dispatched" && r.manualStatus !== "Dispatched") return false;
+      if (activeQuickFilter === "rush" && !["Same-Day", "Next-Day"].includes(r.rushType)) return false;
+      if (activeQuickFilter === "unpaid" && !unpaidStatuses.has(r.paymentStatus)) return false;
+
+      return true;
+    });
+  }
+
+  function applyQuickFilterState(mode) {
+    // Reset all first
+    els.filterStatus.value = "";
+    els.filterRushType.value = "";
+    els.filterUnpaidOnly.checked = false;
+    els.filterRushOnly.checked = false;
+    els.filterActiveOnly.checked = true;
+
+    switch (mode) {
+      case "new":
+        els.filterStatus.value = "New";
+        break;
+      case "quoted":
+        els.filterStatus.value = "Quoted";
+        break;
+      case "scheduled":
+        els.filterStatus.value = "Scheduled";
+        break;
+      case "dispatched":
+        els.filterStatus.value = "Dispatched";
+        break;
+      case "rush":
+        els.filterRushOnly.checked = true;
+        break;
+      case "unpaid":
+        els.filterUnpaidOnly.checked = true;
+        break;
+      case "all":
+      default:
+        break;
+    }
+  }
+
+  function formatRushCell(rushType) {
+    if (!rushType) return "";
+    const cls = ["Same-Day", "Next-Day"].includes(rushType) ? "rush-highlight" : "";
+    return `<span class="${cls}">${escapeHtml(rushType)}</span>`;
+  }
+
+  function formatBadge(value, kind) {
+    if (!value) return "";
+    const slug = String(value).toLowerCase().replace(/\s+/g, "-");
+    let className = "row-badge";
+    if (kind === "status") className += ` badge-status-${slug}`;
+    if (kind === "payment") className += ` badge-payment-${slug}`;
+    return `<span class="${className}">${escapeHtml(value)}</span>`;
+  }
+
+  function formatPriorityBadge(value) {
+    if (!value) return "";
+    const slug = String(value).toLowerCase();
+    return `<span class="row-badge badge-priority-${slug}">${escapeHtml(value)}</span>`;
+  }
+
+  function advanceStatus(recordId) {
+    const sequence = [
+      "New",
+      "Quoted",
+      "Awaiting Approval",
+      "Approved",
+      "Scheduled",
+      "Dispatched",
+      "Picked Up",
+      "In Process",
+      "Quality Check",
+      "Out for Delivery",
+      "Completed"
+    ];
+
+    const idx = records.findIndex((r) => r.recordId === recordId);
+    if (idx < 0) return;
+
+    const current = records[idx].manualStatus || "";
+    const pos = sequence.indexOf(current);
+    const next = pos >= 0 && pos < sequence.length - 1 ? sequence[pos + 1] : current || "New";
+
+    records[idx].manualStatus = next;
+    records[idx].updatedAt = new Date().toISOString();
+    saveRecordsToStorage();
+    renderRecordsTable();
+
+    if (els.recordId.value === recordId) {
+      els.manualStatus.value = next;
+    }
+  }
+
+  function duplicateFromTable(recordId) {
+    const rec = records.find((r) => r.recordId === recordId);
+    if (!rec) return;
+
+    const clone = structuredCloneSafe(rec);
+    clone.recordId = "";
+    clone.quoteId = nextQuoteId();
+    clone.dateReceived = toDateInputValue(new Date());
+    clone.manualStatus = "New";
+    clone.quoteReady = "No";
+    clone.paymentStatus = "Unpaid";
+    clone.amountPaid = "";
+    clone.balanceDue = clone.totalQuote || "";
+    clone.dispatchNotes = "";
+    clone.internalNotes = "";
+
+    formFieldIds.forEach((id) => {
+      if (!els[id]) return;
+      const val = clone[id];
+      els[id].value = val === undefined || val === null ? "" : String(val);
+    });
+
+    els.formTitle.textContent = "New Quote / Job (Duplicate Draft)";
+    refreshFormButtons();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function recomputeTotalsFromFields() {
+    const base = toNum(els.baseServiceTotal.value);
+    const mileage = toNum(els.mileageFee.value);
+    const rush = toNum(els.rushFee.value);
+    const hazard = toNum(els.hazardFee.value);
+    const baby = toNum(els.babyGearTotal.value);
+    const commercialAdj = toNum(els.commercialMinAdj.value);
+
+    const subtotal = round2(base + mileage + rush + hazard + baby);
+    const total = round2(subtotal + commercialAdj);
+
+    els.subtotal.value = subtotal ? String(subtotal) : (hasAnyPricingInputs() ? "0" : "");
+    els.totalQuote.value = total ? String(total) : (hasAnyPricingInputs() ? "0" : "");
+    recomputeBalanceDueFromFields();
+  }
+
+  function recomputeBalanceDueFromFields() {
+    const total = toNum(els.totalQuote.value);
+    const paid = toNum(els.amountPaid.value);
+    const balance = round2(Math.max(0, total - paid));
+    if (els.totalQuote.value !== "" || els.amountPaid.value !== "") {
+      els.balanceDue.value = String(balance);
+    } else {
+      els.balanceDue.value = "";
+    }
+  }
+
+  function hasAnyPricingInputs() {
+    return [
+      els.baseServiceTotal.value,
+      els.mileageFee.value,
+      els.rushFee.value,
+      els.hazardFee.value,
+      els.babyGearTotal.value,
+      els.commercialMinAdj.value
+    ].some((v) => String(v).trim() !== "");
+  }
+
+  function autoSetDefaultsByServiceType() {
+    const serviceType = els.serviceType.value;
+
+    if (serviceType === "Airbnb") {
+      if (!els.requestSource.value || els.requestSource.value === "Manual") {
+        els.requestSource.value = "Google Form - Airbnb";
+      }
+      if (!els.routeZone.value) els.routeZone.value = "Phoenix Central";
+    } else if (serviceType === "Residential") {
+      if (!els.requestSource.value || els.requestSource.value === "Manual") {
+        els.requestSource.value = "Google Form - Residential";
+      }
+    } else if (serviceType === "Commercial") {
+      if (!els.requestSource.value || els.requestSource.value === "Manual") {
+        els.requestSource.value = "Google Form - Commercial";
+      }
+      if (!els.customQuoteFlag.value) els.customQuoteFlag.value = "Yes";
+    } else if (serviceType === "Specialty/Hazard") {
+      if (!els.requestSource.value || els.requestSource.value === "Manual") {
+        els.requestSource.value = "Google Form - Specialty/Hazard";
+      }
+    }
+  }
+
+  function autoFlagRushIfNeeded() {
+    if (["Same-Day", "Next-Day"].includes(els.rushType.value) && !els.priority.value) {
+      els.priority.value = "High";
+    }
+  }
+
+  function autoSetQuoteReadyForPaymentContext() {
+    // Light helper only; does not overwrite if user already chose
+    if (!els.quoteReady.value && els.paymentStatus.value === "Paid") {
+      els.quoteReady.value = "Yes";
+    }
+  }
+
+  function handleSuggestPricingClick() {
+    if (!pricingConfig) {
+      alert("Pricing config not loaded.");
+      return;
+    }
+
+    const serviceType = els.serviceType.value;
+    const miles = toNum(els.milesEst.value);
+    const basketQty = toNum(els.basketQty.value);
+    const rushType = els.rushType.value;
+    const hazardConfirmed = els.hazardConfirmed.value;
+    const hazardType = els.hazardType.value;
+    const babyGearItem = els.babyGearItem.value;
+    const babyGearQty = toNum(els.babyGearQty.value);
+    const orderType = els.orderType.value;
+
+    let baseServiceTotal = toNum(els.baseServiceTotal.value);
+    let mileageFee = toNum(els.mileageFee.value);
+    let rushFee = toNum(els.rushFee.value);
+    let hazardFee = toNum(els.hazardFee.value);
+    let babyGearTotal = toNum(els.babyGearTotal.value);
+    let commercialMinAdj = toNum(els.commercialMinAdj.value);
+    let customQuoteFlag = els.customQuoteFlag.value || "No";
+    let quoteReady = els.quoteReady.value || "No";
+
+    // Basket pricing suggestion
+    if (["Residential", "Airbnb"].includes(serviceType) && basketQty > 0) {
+      const basketPrice = suggestBasketPrice(serviceType, basketQty);
+      if (basketPrice !== null) baseServiceTotal = basketPrice;
+    }
+
+    // Baby gear suggestion
+    if (babyGearItem && babyGearItem !== "N/A" && babyGearQty > 0) {
+      const unitPrice = pricingConfig.babyGearPrices?.[babyGearItem];
+      if (Number.isFinite(unitPrice)) {
+        babyGearTotal = round2(unitPrice * babyGearQty);
+      }
+    }
+
+    // Mileage fee suggestion
+    if (Number.isFinite(miles) && miles >= 0) {
+      const suggestedMileage = suggestMileageFee(miles);
+      if (suggestedMileage === null) {
+        customQuoteFlag = "Yes";
+      } else {
+        mileageFee = suggestedMileage;
+      }
+    }
+
+    // Rush fee suggestion
+    if (rushType && rushType !== "Custom") {
+      if (serviceType === "Airbnb") {
+        const suggestedAirbnbRush = suggestAirbnbRushFee(rushType, miles);
+        if (suggestedAirbnbRush === null && ["Next-Day", "Same-Day"].includes(rushType)) {
+          customQuoteFlag = "Yes";
+        } else if (suggestedAirbnbRush !== null) {
+          rushFee = suggestedAirbnbRush;
+        }
+      } else {
+        const fee = pricingConfig.generalRushFees?.[rushType];
+        if (Number.isFinite(fee)) rushFee = fee;
+      }
+    } else if (rushType === "Custom") {
+      customQuoteFlag = "Yes";
+    }
+
+    // Hazard suggestion
+    if (hazardConfirmed === "Yes") {
+      const fee = pricingConfig.hazardFees?.[hazardType || "None"];
+      if (Number.isFinite(fee)) hazardFee = fee;
+      if (hazardType && ["Unknown Biohazard", "Sharp/Needle Risk"].includes(hazardType)) {
+        customQuoteFlag = "Yes";
+      }
+    } else {
+      hazardFee = 0;
+    }
+
+    // Commercial minimum logic
+    if (serviceType === "Commercial") {
+      customQuoteFlag = "Yes";
+      const subtotal = round2(baseServiceTotal + mileageFee + rushFee + hazardFee + babyGearTotal);
+      const minTotal = Number(pricingConfig.commercialMinimum || 250);
+      commercialMinAdj = Math.max(0, round2(minTotal - subtotal));
+    }
+
+    // Specialty/Hazard often manual review if hazard
+    if (serviceType === "Specialty/Hazard" && hazardConfirmed === "Yes") {
+      customQuoteFlag = "Yes";
+    }
+
+    // Quote ready suggestion
+    if (customQuoteFlag === "No") {
+      quoteReady = "Yes";
+    }
+
+    // Write back
+    els.baseServiceTotal.value = valueOrBlank(baseServiceTotal);
+    els.mileageFee.value = valueOrBlank(mileageFee);
+    els.rushFee.value = valueOrBlank(rushFee);
+    els.hazardFee.value = valueOrBlank(hazardFee);
+    els.babyGearTotal.value = valueOrBlank(babyGearTotal);
+    els.commercialMinAdj.value = valueOrBlank(commercialMinAdj);
+    els.customQuoteFlag.value = customQuoteFlag;
+    els.quoteReady.value = quoteReady;
+
+    recomputeTotalsFromFields();
+
+    if (!els.balanceDue.value && els.totalQuote.value) {
+      els.balanceDue.value = els.totalQuote.value;
+    }
+  }
+
+  function valueOrBlank(n) {
+    if (!Number.isFinite(n)) return "";
+    return n === 0 ? "0" : String(round2(n));
+  }
+
+  function suggestBasketPrice(serviceType, basketQty) {
+    const qty = Math.floor(basketQty);
+    if (!Number.isFinite(qty) || qty <= 0) return null;
+
+    if (serviceType === "Residential") {
+      const p = pricingConfig.residential?.basketPricing;
+      if (!p) return null;
+      if (qty >= 5) return round2(qty * Number(p["5plusEach"] || 0));
+      return Number(p[String(qty)] ?? null);
+    }
+
+    if (serviceType === "Airbnb") {
+      const p = pricingConfig.airbnb?.basketPricing;
+      if (!p) return null;
+      if (qty >= 5) return round2(qty * Number(p["5plusEach"] || 0));
+      return Number(p[String(qty)] ?? null);
+    }
+
+    return null;
+  }
+
+  function suggestMileageFee(miles) {
+    if (!Number.isFinite(miles)) return 0;
+    const tiers = pricingConfig.mileageFees || [];
+    for (const tier of tiers) {
+      if (miles >= Number(tier.min) && miles <= Number(tier.max)) {
+        return Number(tier.fee);
+      }
+    }
+    return null; // custom quote over range
+  }
+
+  function suggestAirbnbRushFee(rushType, miles) {
+    if (rushType === "Standard") return 0;
+    if (!["Next-Day", "Same-Day"].includes(rushType)) return null;
+    if (!Number.isFinite(miles)) return null;
+
+    const tiers = pricingConfig.airbnb?.rushFees?.[rushType] || [];
+    for (const tier of tiers) {
+      if (miles >= Number(tier.min) && miles <= Number(tier.max)) {
+        return Number(tier.fee);
+      }
+    }
+    return null;
+  }
+
+  function exportBackupJson() {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      app: "Fold & Fly Laundry Co. Ops App",
+      version: "1.0.0",
+      records
+    };
+
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: "application/json"
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const dateStamp = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `fold-fly-ops-backup-${dateStamp}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function handleImportFile(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || "{}"));
+        const importedRecords = Array.isArray(parsed.records) ? parsed.records : (Array.isArray(parsed) ? parsed : null);
+
+        if (!importedRecords) {
+          alert("Invalid backup file format.");
+          return;
+        }
+
+        const ok = confirm(`Import ${importedRecords.length} records? This will replace current app data.`);
+        if (!ok) return;
+
+        records = importedRecords;
+        saveRecordsToStorage();
+        clearForm();
+        seedDefaultsForNewForm();
+        refreshFormButtons();
+        renderRecordsTable();
+        alert("Import completed.");
+      } catch (err) {
+        console.error(err);
+        alert("Could not import file. Check JSON format.");
+      } finally {
+        event.target.value = "";
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function handleResetData() {
+    const ok = confirm("Reset all app data? This will delete all saved records in this browser.");
+    if (!ok) return;
+    const ok2 = confirm("Final confirmation: permanently delete local app data?");
+    if (!ok2) return;
+
+    records = [];
+    saveRecordsToStorage();
+    clearForm();
+    seedDefaultsForNewForm();
+    refreshFormButtons();
+    renderRecordsTable();
+  }
+
+  function toNum(val) {
+    if (val === "" || val === null || val === undefined) return 0;
+    const n = Number(val);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function round2(n) {
+    return Math.round((n + Number.EPSILON) * 100) / 100;
+  }
+
+  function formatMoney(value) {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return "";
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: pricingConfig?.currency || "USD"
+    }).format(n);
+  }
+
+  function formatDateShort(value) {
+    if (!value) return "";
+    // Supports YYYY-MM-DD from date inputs
+    const d = new Date(`${value}T00:00:00`);
+    if (Number.isNaN(d.getTime())) return String(value);
+    return d.toLocaleDateString();
+  }
+
+  function toDateInputValue(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function cryptoSafeId() {
+    if (window.crypto?.randomUUID) return window.crypto.randomUUID();
+    return `rec_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+  }
+
+  function structuredCloneSafe(obj) {
+    if (typeof structuredClone === "function") return structuredClone(obj);
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+})();
